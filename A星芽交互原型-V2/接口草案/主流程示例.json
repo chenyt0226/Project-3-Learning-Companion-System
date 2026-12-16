@@ -1,0 +1,303 @@
+{
+  "description": "单机演示，固定时钟。仅列本次新建任务，省略无关待办。初值为已有学习记录的模拟账号。",
+  "clock": "2026-12-25T10:00:00+08:00",
+  "initial": {
+    "version": 1,
+    "classId": "c1",
+    "groupId": "g1",
+    "studentId": "s1",
+    "wallet": {
+      "balance": 86,
+      "earnedThisWeek": 186
+    },
+    "pet": {
+      "version": 1,
+      "level": 8,
+      "xp": 24,
+      "nextXp": 34,
+      "hp": 95,
+      "satiety": 68,
+      "mood": 88
+    },
+    "inventory": {
+      "apple": 0,
+      "sandwich": 1,
+      "ball": 1
+    },
+    "tasks": []
+  },
+  "publish": {
+    "route": "POST /api/v1/classes/c1/runs",
+    "requestKey": "demo-publish-1",
+    "body": {
+      "title": "今日学习打卡",
+      "description": "完成今天的学习计划。",
+      "kind": "REQUIRED",
+      "review": "AUTO",
+      "reward": 20,
+      "dueAt": "2026-12-25T18:00:00+08:00",
+      "repeat": "NONE",
+      "lifeLoss": 10,
+      "moodLoss": 10
+    },
+    "response": {
+      "runId": "r1"
+    }
+  },
+  "steps": [
+    {
+      "route": "POST /api/v1/runs/r1/complete",
+      "requestKey": "demo-complete-1",
+      "body": {},
+      "response": {
+        "operationId": "op1",
+        "snapshot": {
+          "version": 3,
+          "classId": "c1",
+          "groupId": "g1",
+          "studentId": "s1",
+          "wallet": {
+            "balance": 106,
+            "earnedThisWeek": 206
+          },
+          "pet": {
+            "version": 2,
+            "level": 8,
+            "xp": 24,
+            "nextXp": 34,
+            "hp": 95,
+            "satiety": 68,
+            "mood": 93
+          },
+          "inventory": {
+            "apple": 0,
+            "sandwich": 1,
+            "ball": 1
+          },
+          "tasks": [
+            {
+              "runId": "r1",
+              "title": "今日学习打卡",
+              "reward": 20,
+              "dueAt": "2026-12-25T18:00:00+08:00",
+              "status": "REWARDED",
+              "canRevoke": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "POST /api/v1/runs/r1/complete",
+      "requestKey": "demo-complete-1",
+      "body": {},
+      "response": {
+        "operationId": "op1",
+        "snapshot": {
+          "version": 3,
+          "classId": "c1",
+          "groupId": "g1",
+          "studentId": "s1",
+          "wallet": {
+            "balance": 106,
+            "earnedThisWeek": 206
+          },
+          "pet": {
+            "version": 2,
+            "level": 8,
+            "xp": 24,
+            "nextXp": 34,
+            "hp": 95,
+            "satiety": 68,
+            "mood": 93
+          },
+          "inventory": {
+            "apple": 0,
+            "sandwich": 1,
+            "ball": 1
+          },
+          "tasks": [
+            {
+              "runId": "r1",
+              "title": "今日学习打卡",
+              "reward": 20,
+              "dueAt": "2026-12-25T18:00:00+08:00",
+              "status": "REWARDED",
+              "canRevoke": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "POST /api/v1/orders",
+      "requestKey": "demo-order-1",
+      "body": {
+        "productId": "apple",
+        "quantity": 1,
+        "priceVersion": 1
+      },
+      "response": {
+        "operationId": "op2",
+        "snapshot": {
+          "version": 4,
+          "classId": "c1",
+          "groupId": "g1",
+          "studentId": "s1",
+          "wallet": {
+            "balance": 96,
+            "earnedThisWeek": 206
+          },
+          "pet": {
+            "version": 2,
+            "level": 8,
+            "xp": 24,
+            "nextXp": 34,
+            "hp": 95,
+            "satiety": 68,
+            "mood": 93
+          },
+          "inventory": {
+            "apple": 1,
+            "sandwich": 1,
+            "ball": 1
+          },
+          "tasks": [
+            {
+              "runId": "r1",
+              "title": "今日学习打卡",
+              "reward": 20,
+              "dueAt": "2026-12-25T18:00:00+08:00",
+              "status": "REWARDED",
+              "canRevoke": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "POST /api/v1/pet/feed",
+      "requestKey": "demo-feed-1",
+      "body": {
+        "productId": "apple",
+        "petVersion": 2
+      },
+      "response": {
+        "operationId": "op3",
+        "snapshot": {
+          "version": 5,
+          "classId": "c1",
+          "groupId": "g1",
+          "studentId": "s1",
+          "wallet": {
+            "balance": 96,
+            "earnedThisWeek": 206
+          },
+          "pet": {
+            "version": 3,
+            "level": 8,
+            "xp": 36,
+            "nextXp": 34,
+            "hp": 100,
+            "satiety": 100,
+            "mood": 98
+          },
+          "inventory": {
+            "apple": 0,
+            "sandwich": 1,
+            "ball": 1
+          },
+          "tasks": [
+            {
+              "runId": "r1",
+              "title": "今日学习打卡",
+              "reward": 20,
+              "dueAt": "2026-12-25T18:00:00+08:00",
+              "status": "REWARDED",
+              "canRevoke": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "POST /api/v1/pet/level-up",
+      "requestKey": "demo-level-1",
+      "body": {
+        "expectedLevel": 8,
+        "petVersion": 3
+      },
+      "response": {
+        "operationId": "op4",
+        "snapshot": {
+          "version": 6,
+          "classId": "c1",
+          "groupId": "g1",
+          "studentId": "s1",
+          "wallet": {
+            "balance": 96,
+            "earnedThisWeek": 206
+          },
+          "pet": {
+            "version": 4,
+            "level": 9,
+            "xp": 2,
+            "nextXp": 36,
+            "hp": 100,
+            "satiety": 100,
+            "mood": 100
+          },
+          "inventory": {
+            "apple": 0,
+            "sandwich": 1,
+            "ball": 1
+          },
+          "tasks": [
+            {
+              "runId": "r1",
+              "title": "今日学习打卡",
+              "reward": 20,
+              "dueAt": "2026-12-25T18:00:00+08:00",
+              "status": "REWARDED",
+              "canRevoke": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "afterPublish": {
+    "version": 2,
+    "classId": "c1",
+    "groupId": "g1",
+    "studentId": "s1",
+    "wallet": {
+      "balance": 86,
+      "earnedThisWeek": 186
+    },
+    "pet": {
+      "version": 1,
+      "level": 8,
+      "xp": 24,
+      "nextXp": 34,
+      "hp": 95,
+      "satiety": 68,
+      "mood": 88
+    },
+    "inventory": {
+      "apple": 0,
+      "sandwich": 1,
+      "ball": 1
+    },
+    "tasks": [
+      {
+        "runId": "r1",
+        "title": "今日学习打卡",
+        "reward": 20,
+        "dueAt": "2026-12-25T18:00:00+08:00",
+        "status": "OPEN",
+        "canRevoke": false
+      }
+    ]
+  }
+}
