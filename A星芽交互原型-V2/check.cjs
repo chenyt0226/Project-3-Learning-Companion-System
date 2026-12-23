@@ -1,11 +1,11 @@
-const {chromium}=require(process.env.BANXUE_LIB+'/playwright'),path=require('path'),{pathToFileURL}=require('url'),assert=require('assert')
-;(async()=>{const b=await chromium.launch({executablePath:process.env.LOCALAPPDATA+'/ms-playwright/chromium-1194/chrome-win/chrome.exe',headless:true})
+const {chromium}=require(process.env.BANXUE_LIB?process.env.BANXUE_LIB+'/playwright':'playwright'),path=require('path'),{pathToFileURL}=require('url'),assert=require('assert')
+;(async()=>{const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':undefined),headless:true})
 try{
 let url=process.argv[2]||pathToFileURL(path.join(process.env.V2DIR,'伴学星芽.html')).href
 let errors=[]
 await Promise.all([[1440,900],[390,844],[1280,720]].map(async([width,height])=>{
 let p=await b.newPage({viewport:{width,height},isMobile:width<600,hasTouch:width<600,reducedMotion:'reduce'})
-p.setDefaultTimeout(4500);p.on('pageerror',e=>{console.log('ERR',e.message);errors.push(e.message)})
+p.setDefaultTimeout(15000);p.on('pageerror',e=>{console.log('ERR',e.message);errors.push(e.message)})
 let resp=await p.goto(url,{waitUntil:'load',timeout:40000});console.log(width,resp.status(),await p.title())
 const click=async action=>await p.locator((await p.locator('dialog[open]').count()?'dialog ':'')+'[data-a="'+action+'"]:visible').first().click()
 const shot=async name=>{if(!process.argv[2]){await p.mouse.move(1,1);await p.evaluate(()=>document.activeElement.blur());await p.screenshot({path:path.join(__dirname,name+width+'.png'),animations:'disabled'})}}

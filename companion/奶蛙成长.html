@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奶蛙成长手册 · 伴学星芽</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#193f37;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1090px;padding:clamp(22px,5vh,64px) 24px;margin:auto}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin-bottom:25px}small{font-weight:700;letter-spacing:.12em;color:#58786d}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:5px 0 0}
+nav{padding:5px;background:#e9ede6;border-radius:100px;gap:2px}
+button{color:inherit;font:inherit;background:none;border:none;cursor:pointer;border-radius:20px}
+nav button{padding:8px 15px;font-weight:600;font-size:14px}nav button[aria-pressed=true]{background:#155846;color:white}
+button:focus-visible{outline:3px solid #d99b20;outline-offset:3px}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+section button{min-width:0;text-align:left;position:relative;background:#fff;border:1px solid #e5e6df;padding:16px 20px 20px;box-shadow:0 4px 12px #304b3405}
+section button:hover{border-color:#89b8a2}
+b{font-size:20px}em{position:absolute;font:700 13px system-ui;color:#977127;background:#fff4ce;padding:4px 10px;border-radius:15px;z-index:1}
+span{float:right;line-height:30px;font-size:14px;color:#677973}
+section study-avatar.kitty{aspect-ratio:auto;width:100%;height:clamp(170px,26vh,276px);margin:2px auto 10px}
+p{text-align:center;color:#677973;font-size:13px;margin:20px 0 0}
+@media(max-width:720px){section{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}main{padding:20px 14px}section button{padding:10px 12px}section study-avatar.kitty{height:37vw;margin-top:16px}span{font-size:12px;line-height:25px}b{font-size:16px}nav button{padding:7px 12px}header{margin-bottom:16px}em{font-size:11px}}
+@media(prefers-color-scheme:dark){body{background:#122721;color:#ebf6ef}section button{background:#1b362e;border-color:#2f4a43}nav{background:#213f35}nav button[aria-pressed=true]{background:#36725c}small,p,span{color:#b8d6c8}}
+
+#showGrowth,.controls button{background:#155846;color:white;padding:9px 18px;font-weight:600;border-radius:22px}
+#showGrowth{display:block;margin:22px auto 0}
+dialog{width:min(400px,92vw);border:none;border-radius:26px;background:#fffdf6;color:inherit;padding:22px;box-shadow:0 16px 62px #102d2733}
+dialog::backdrop{background:#102d2766;backdrop-filter:blur(5px)}
+dialog header{margin-bottom:6px}dialog header button{font-size:14px;padding:5px 10px}
+.controls{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.controls button:first-child{background:#e3eee7;color:#155846}
+@media(prefers-color-scheme:dark){dialog{background:#1b362e}#showGrowth,.controls button{background:#36725c}}
+</style></head>
+<body><main><header><div><small>伴学星芽　 /　BOT</small><h1>奶蛙成长手册</h1></div>
+<nav aria-label="伴学状态"><button data-mode="idle">待机</button><button data-mode="thinking">思考</button><button data-mode="working">讲解</button><button data-mode="celebrate">庆祝</button></nav></header>
+<section></section><button id="showGrowth">预览升级动画</button>
+<dialog aria-label="升级动画"><header><small id="counter"></small><button id="dismiss">关闭</button></header>
+<div id="player"></div><div class="controls"><button id="replay">重播</button><button id="advance">下一阶段</button></div></dialog><p>点一下任意伙伴，和它一起庆祝。</p></main>
+<script src="../dist/companion.js"></script>
+<script>
+const cards=document.querySelector('section')
+const modes=document.querySelectorAll('nav button')
+const names=['奶蛋','奶豆','奶鼠','奶狗','奶蛙','奶格玛']
+const moves=['轻摇','蹦跳','挥手','摇尾','揉肚子','托腮']
+cards.innerHTML=names.map((name,i)=>`<button><em>Lv. ${i+1}</em><study-avatar class="kitty" stage="${i+1}"></study-avatar><b>${name}</b><span>${moves[i]}</span></button>`).join('')
+function sync(){for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.mode===cards.querySelector('study-avatar').dataset.state))}
+new MutationObserver(sync).observe(cards.querySelector('study-avatar'),{attributes:true,attributeFilter:['data-state']})
+sync()
+for(const b of modes)b.onclick=()=>studyCompanion.setState(b.dataset.mode)
+cards.onclick=()=>studyCompanion.poke()
+const modal=document.querySelector('dialog')
+const player=document.querySelector('#player')
+let destination=2
+function play(to){
+  destination=to
+  document.querySelector('#counter').textContent='成长 '+(to-1)+' / 5'
+  document.querySelector('#advance').textContent=to===6?'从头播放':'下一阶段'
+  player.innerHTML=studyCompanion.evolution(to)
+  if(!modal.open)modal.showModal()
+}
+document.querySelector('#showGrowth').onclick=()=>{studyCompanion.setState('idle');play(2)}
+document.querySelector('#replay').onclick=()=>play(destination)
+document.querySelector('#advance').onclick=()=>play(destination===6?2:destination+1)
+document.querySelector('#dismiss').onclick=()=>modal.close()
+</script></body></html>
+

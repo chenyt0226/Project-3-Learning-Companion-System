@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+
+# 单文件构建产物随仓库分发，便于直接双击查看
+dist/*
+!dist/*.html
+原型验证/dist/*
+!原型验证/dist/*.html

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "strict": true,
+    "types": ["@webgpu/types"],
+    "jsx": "preserve",
+    "noEmit": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["companion/**/*.ts", "companion/**/*.tsx", "原型验证/**/*.ts", "A星芽交互原型-V2/接口草案/**/*.ts"]
+}

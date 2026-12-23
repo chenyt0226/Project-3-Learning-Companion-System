@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20fill%3D%22%23148361%22%20d%3D%22M19%2034Q20%2022%2016%2021Q3%2021%202%207Q18%205%2020%2019Q21%205%2038%205Q38%2020%2024%2021Q21%2022%2022%2034Z%22%2F%3E%3C%2Fsvg%3E"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#ffffff"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>星芽 · 3D 模型</title><style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#1d1d1f;font:15px/1.56 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei UI","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:3px solid #2187ef;outline-offset:4px}
+.model{width:min(92vw,720px);padding:22px 0 34px;text-align:center}
+.model .overline{margin:0;font-size:15px;font-weight:540;color:#707076}
+h1{margin:2px 0 0;font-size:clamp(34px,3.25vw,51px);font-weight:700;letter-spacing:-.045em;line-height:1.2}
+.showcase{position:relative;display:grid;place-items:center;width:100%;min-width:0;height:clamp(300px,56vh,600px);cursor:pointer;isolation:isolate}
+.showcase .kitty{position:absolute;inset:0;width:100%;height:100%;transition:transform .24s ease}
+.talk{position:absolute;z-index:1;max-width:215px;top:2%;right:1%;padding:9px 17px;border-radius:22px 22px 22px 6px;color:#323237;font-weight:500;font-size:14px;background:#fff;box-shadow:0 3px 24px #2c37451b;animation:appear .2s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+.hint{margin:4px 0 0;font-size:13px;color:#68686f}
+@media(max-width:680px){.talk{top:auto;bottom:2%;right:0;padding:6px 10px;max-width:42%}}
+@media(prefers-reduced-motion:reduce){.showcase .kitty{transition:none}}
+</style></head>
+<body>
+<main class="model">
+<p class="overline">伴学星芽</p>
+<h1>星芽 3D 模型</h1>
+<button class="showcase" id="stage" aria-label="摸摸星芽"><study-avatar xingya class="kitty"></study-avatar><span role="status" class="talk" hidden></span></button>
+<p class="hint">拖动旋转 · 双击或按 Home 回正 · 单击摸摸星芽</p>
+</main>
+<script src="../dist/companion.js"></script>
+<script>document.getElementById('stage').addEventListener('click',()=>window.studyCompanion?.poke())</script>
+</body>
+</html>

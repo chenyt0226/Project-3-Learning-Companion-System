@@ -1,0 +1,209 @@
+# 伴学星芽 · 材质
+# 所有部件共用同一张三视图图集
+newmtl Sprout
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Scarf
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Tail
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Head
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl EarL
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl EarR
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl TuftR
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl TuftL
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl BowLow
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Body
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl BowHigh
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl EarStarR
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl EarStarL
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Brooch
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl LanternCap
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl InnerEarR
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl InnerEarL
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl FootL
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl FootR
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl ArmR
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl ArmL
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl LanternGlobe
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Calyx60
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Calyx61
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Calyx62
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png
+
+newmtl Calyx63
+Ns 0
+Ka 1 1 1
+Ks 0 0 0
+d 1
+illum 1
+map_Kd xingya-atlas.png

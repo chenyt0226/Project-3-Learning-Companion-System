@@ -1,0 +1,62 @@
+study-avatar.kitty {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  aspect-ratio: 1.12;
+  overflow: visible;
+  pointer-events: none;
+}
+study-avatar.kitty:has(canvas), study-avatar.kitty:has([data-avatar-scene]) {
+  background: none;
+}
+study-avatar canvas {
+  position: absolute;
+  width: min(100cqw,112cqh);
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+.showcase:has(study-avatar)::after { display: none }
+.showcase canvas[data-renderer=webgl], #deskcat canvas[data-renderer=webgl] {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.showcase canvas:active, #deskcat canvas:active { cursor: grabbing }
+.showcase .talk { z-index: 1 }
+.showcase .talk[hidden] { display: none }
+@media (max-width:680px) {
+  .showcase .talk { top: auto; bottom: 2%; right: 0; padding: 6px 10px; max-width: 42% }
+}
+.showcase:focus-visible, #deskcat:focus-visible { outline: 3px solid #0878f5; outline-offset: 2px }
+.showcase:hover study-avatar, #deskcat:hover study-avatar { transform: translateY(-3px) scale(1.012) }
+#deskcat study-avatar { transition: transform .24s ease }
+.study-coach {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f3f8f6;
+  border-radius: 18px;
+  padding: 12px 16px 12px 8px;
+  min-height: 108px;
+  color: #23443f;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.study-coach study-avatar { flex: 0 0 26%; width: 26% }
+.study-coach button { color: #007565; font-weight: 600; padding: 6px 0 }
+.study-coach button:disabled { color: #41615a; opacity: 1; cursor: progress }
+.study-coach button:focus-visible { outline: 2px solid #0878f5; outline-offset: 2px }
+.study-coach small { display: block; font-size: 12px; color: #55736d }
+.study-coach output { display: block; max-height: 12em; overflow: auto; white-space: pre-wrap }
+@media (prefers-reduced-motion: reduce) {
+  .showcase:hover study-avatar, #deskcat:hover study-avatar { transform: none }
+  .showcase study-avatar, #deskcat study-avatar { animation: none; transition: none }
+}
+.milestones .mile study-avatar.kitty { width: min(100%, 86px); height: 76px; background: none; margin: auto }
+.milk-growth { display:grid;justify-items:center;gap:6px;text-align:center }
+.milk-growth study-avatar.kitty { width:min(260px,64vw,40vh);aspect-ratio:1;background:none }
+.milk-growth study-avatar.kitty canvas { width:100% }
+.milk-growth strong { font-size:17px;letter-spacing:.04em }

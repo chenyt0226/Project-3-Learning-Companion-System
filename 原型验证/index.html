@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>伴学 · 多边形BOT（原型验证）</title>
+</head>
+<body>
+  <div class="poly-app">
+    <header class="bar">
+      <div class="brand">伴学<small>原型验证 · 多边形BOT Lv.1→Lv.6</small></div>
+      <div class="modes" role="tablist" aria-label="视图切换">
+        <button type="button" role="tab" data-mode="studio" class="on" aria-selected="true">独立演示</button>
+        <button type="button" role="tab" data-mode="embed" aria-selected="false">接入伴学卡片</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="studio" class="workspace" aria-label="独立演示">
+        <div class="card stagecard">
+          <div class="stage-head">
+            <span class="stage-tag" id="stage-tag">Lv.1 · 3 边形</span>
+            <span class="stage-name" id="stat-name">圆角三角</span>
+          </div>
+          <div class="stage-slot" id="studio-slot"><div id="stage" class="stage"></div></div>
+          <p class="stage-note" id="stage-note">刚出发，先把形状站稳</p>
+        </div>
+
+        <aside class="side">
+          <section class="card panel" aria-label="积分与经验">
+            <div class="stat-row">
+              <div><small>等级</small><b><span id="stat-level">1</span></b></div>
+              <div><small>形状</small><b><span id="stat-sides">3</span> 边</b></div>
+              <div><small>可用积分</small><b id="stat-points">60</b></div>
+            </div>
+            <div class="xp">
+              <span>经验</span>
+              <div class="bar" role="progressbar" aria-label="当前经验"><i id="xp-bar"></i></div>
+              <span><span id="stat-xp">0</span> / <span id="stat-need">20</span></span>
+            </div>
+            <p class="hint" id="xp-hint"></p>
+            <div class="actions">
+              <button type="button" id="feed" class="primary">投喂积分</button>
+              <button type="button" id="study" class="soft">+100 模拟学习积分</button>
+            </div>
+          </section>
+
+          <section class="card panel" aria-label="调试控件">
+            <h2>调试控件</h2>
+            <div class="actions">
+              <button type="button" id="ascend" class="ghost">一键升下一阶</button>
+              <button type="button" id="reset" class="ghost">重置为 Lv.1 三角形</button>
+              <button type="button" id="plain" class="ghost" aria-pressed="false">只看轮廓</button>
+            </div>
+            <span class="label">状态切换（open-bot-avatar 状态）</span>
+            <div class="seg" id="states" role="group" aria-label="状态切换">
+              <button type="button" data-state="idle" class="on" aria-pressed="true">idle</button>
+              <button type="button" data-state="thinking" aria-pressed="false">thinking</button>
+              <button type="button" data-state="working" aria-pressed="false">working</button>
+              <button type="button" data-state="celebrate" aria-pressed="false">celebrate</button>
+            </div>
+          </section>
+
+          <section class="card panel" aria-label="六阶成长链">
+            <h2>六阶成长链</h2>
+            <ol class="chain" id="chain"></ol>
+          </section>
+        </aside>
+      </section>
+
+      <section id="embed" hidden aria-label="接入伴学卡片预览">
+        <div class="card embed-card">
+          <div class="embed-copy">
+            <div class="overline">我的伙伴</div>
+            <div class="petheading"><h1>多边形BOT</h1><span id="embed-level">Lv.1</span></div>
+            <div class="xp">
+              <div class="bar" role="progressbar" aria-label="当前经验"><i id="embed-bar"></i></div>
+              <span id="embed-xp">0 / 20</span>
+            </div>
+            <p class="embed-note" id="embed-note">3 边形 · 刚出发，先把形状站稳</p>
+            <div class="embed-actions">
+              <button type="button" id="embed-feed" class="primary">投喂积分</button>
+              <span class="coins">★ <b id="embed-points">60</b></span>
+            </div>
+          </div>
+          <div class="showcase" id="embed-slot"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="../dist/poly.js"></script>
+</body>
+</html>
