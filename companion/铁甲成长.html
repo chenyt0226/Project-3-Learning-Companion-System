@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="dark">
+<title>铁甲成长手册 · 伴学星芽</title>
+<style>
+:root{
+  --bg:#070505;--panel:#130f0e;--panel-2:#1a1412;--ink:#f4f6fb;--muted:#93a0b4;--dim:#667388;
+  --line:rgba(255,200,130,.14);--gold:#f2b33a;--red:#e04232;--cyan:#ffc64d;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1000px 640px at 84% -12%,rgba(216,58,47,.24),transparent 62%),
+    radial-gradient(820px 600px at 2% 16%,rgba(242,179,58,.13),transparent 62%),
+    radial-gradient(720px 520px at 50% 110%,rgba(242,179,58,.09),transparent 60%),
+    var(--bg);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,200,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,200,120,.07) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:linear-gradient(#000,transparent 78%);mask-image:linear-gradient(#000,transparent 78%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);
+}
+button{color:inherit;font:inherit;border:none;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shell{position:relative;z-index:1;max-width:1120px;margin:auto;padding:clamp(24px,5vh,54px) clamp(16px,4vw,32px) 36px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:26px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.2em;color:#e8c98f;text-transform:uppercase}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(94,224,255,.14),0 0 16px var(--cyan)}
+h1{
+  margin:9px 0 10px;font-size:clamp(34px,5.2vw,58px);line-height:1;letter-spacing:-.05em;font-weight:900;
+  background:linear-gradient(102deg,#ffffff 8%,#ffe4a6 56%,#ff8f61 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 28px rgba(242,179,58,.16));
+}
+.lede{margin:0;max-width:50ch;color:#9aa8bd;font-size:14.5px}
+.modes{
+  display:flex;gap:2px;padding:5px;border-radius:999px;align-self:flex-start;
+  background:rgba(24,18,17,.8);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 22px rgba(0,0,0,.28);
+  backdrop-filter:blur(8px);
+}
+.modes button{padding:8px 15px;border-radius:999px;font-weight:650;font-size:13.5px;color:#93a0b4;transition:background .18s,color .18s,box-shadow .18s}
+.modes button:hover{color:#dbe6f5}
+.modes button[aria-pressed=true]{
+  background:linear-gradient(135deg,#ffbd4a,#ee7a2c 48%,#c9242b);
+  color:#1c0c07;box-shadow:0 5px 16px rgba(224,74,40,.36),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.armor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.armor-card{
+  --accent:#e04232;position:relative;display:flex;flex-direction:column;min-width:0;text-align:left;
+  padding:15px 17px 17px;border:1px solid rgba(255,200,130,.13);border-radius:24px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(165deg,rgba(32,22,20,.94),rgba(12,8,8,.97));
+  box-shadow:0 16px 40px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.055);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.armor-card::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.78;transition:opacity .24s;
+  background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--accent) 32%,transparent),transparent 62%);
+}
+.armor-card::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(255,200,120,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,200,120,.1) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(circle at 50% 37%,#000,transparent 68%);mask-image:radial-gradient(circle at 50% 37%,#000,transparent 68%);
+}
+.armor-card:hover{
+  transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 62%,transparent);
+  box-shadow:0 24px 52px rgba(0,0,0,.52),0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent),0 0 36px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+.armor-card:hover::before{opacity:1}
+.armor-card:active{transform:translateY(-2px) scale(.995)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:2}
+.card-head em{
+  font:800 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;font-style:normal;letter-spacing:.08em;
+  color:#ffd98a;background:rgba(255,255,255,.055);border:1px solid rgba(242,179,58,.34);padding:6px 10px;border-radius:999px;
+}
+.card-tag{font-size:10px;font-weight:800;letter-spacing:.18em;color:#7f90a8}
+.stage-art{display:grid;place-items:center;height:232px;margin:0 0 2px;position:relative;z-index:1}
+.stage-art::before{
+  content:"";position:absolute;width:76%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 26%,transparent),transparent 68%);filter:blur(6px);opacity:.85;
+}
+armor-avatar{display:block;position:relative;width:100%;aspect-ratio:1;pointer-events:auto;touch-action:pan-y;z-index:1}
+armor-avatar canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+armor-avatar canvas[data-overlay]{z-index:1}
+.stage-art armor-avatar{width:min(100%,232px)}
+.card-body{display:flex;flex-direction:column;gap:4px;margin-top:auto;position:relative;z-index:2}
+.name-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.name-row b{font-size:22px;letter-spacing:-.02em;line-height:1.2;color:#fff}
+.move{
+  font-size:11.5px;font-weight:700;white-space:nowrap;padding:4px 10px;border-radius:999px;color:#f9ecd0;
+  background:color-mix(in srgb,var(--accent) 20%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);
+}
+.card-title{font-size:12.5px;font-weight:700;color:#c2a978;letter-spacing:.06em}
+.card-desc{font-size:12.5px;line-height:1.6;color:#8796ab;margin-top:2px}
+.action-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.action-label{font-size:11px;font-weight:800;letter-spacing:.16em;color:#8294ad;white-space:nowrap}
+.action-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.action-bar button{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:650;color:#b8c5d8;background:rgba(255,255,255,.045);border:1px solid var(--line);transition:transform .18s ease,color .18s ease,border-color .18s ease,background .18s ease}
+.action-bar button:hover{color:#fff;border-color:rgba(242,179,58,.45);transform:translateY(-1px)}
+.action-bar button[aria-pressed=true]{color:#1c0c07;background:linear-gradient(135deg,#ffd166,#f28d28 55%,#d9342b);border-color:transparent;box-shadow:0 6px 18px rgba(224,70,40,.28)}
+.cta-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.cta-hint{font-size:12.5px;color:#7f8ea4}
+.primary,.secondary{border-radius:999px;font-weight:800;font-size:14px;padding:11px 23px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.primary{
+  color:#1c0c07;background:linear-gradient(135deg,#ffd166,#f28d28 44%,#d9342b);
+  box-shadow:0 12px 30px rgba(224,70,40,.32),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.primary:active{transform:translateY(0)}
+.secondary{color:#e8eef8;background:rgba(255,255,255,.055);border:1px solid var(--line)}
+.secondary:hover{border-color:rgba(242,179,58,.46);transform:translateY(-1px)}
+.page-foot{margin:26px 0 0;text-align:center;font-size:11px;letter-spacing:.16em;font-weight:700;color:#617089}
+dialog{
+  width:min(560px,94vw);max-height:94vh;border:1px solid rgba(255,200,130,.18);border-radius:28px;padding:22px;
+  background:linear-gradient(165deg,#111825,#080c13);color:var(--ink);
+  box-shadow:0 40px 110px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.06);overflow:auto;
+}
+dialog::backdrop{background:rgba(3,5,10,.78);backdrop-filter:blur(8px)}
+.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.dialog-head small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#8fa4c0}
+.dialog-head h2{margin:3px 0 0;font-size:22px;letter-spacing:-.02em;line-height:1.25;color:#fff}
+.ghost{flex:none;font-size:13px;font-weight:650;color:#93a0b4;padding:6px 10px;border-radius:12px;transition:background .18s,color .18s}
+.ghost:hover{background:rgba(255,255,255,.07);color:#fff}
+.player{
+  position:relative;display:grid;place-items:center;height:min(48vh,378px);margin-bottom:14px;border-radius:22px;overflow:hidden;
+  background:radial-gradient(circle at 50% 46%,#3a211b 0,#180d0b 52%,#070403 100%);
+  border:1px solid rgba(255,190,90,.22);
+  box-shadow:inset 0 0 80px rgba(160,60,20,.35),0 0 44px rgba(224,70,40,.12);
+}
+.player::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,200,120,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,200,120,.08) 1px,transparent 1px);
+  background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000,transparent 78%);mask-image:radial-gradient(circle at 50% 50%,#000,transparent 78%);
+}
+.player::after{
+  content:"";position:absolute;inset:11px;pointer-events:none;border-radius:15px;border:1px solid rgba(255,200,120,.2);
+  -webkit-mask-image:linear-gradient(135deg,#000 0 16px,transparent 16px calc(100% - 16px),#000 calc(100% - 16px));mask-image:linear-gradient(135deg,#000 0 16px,transparent 16px calc(100% - 16px),#000 calc(100% - 16px));
+}
+.player armor-avatar{width:min(100%,368px);height:min(100%,368px);aspect-ratio:1}
+.track{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 15px;padding:0}
+.track li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:650;color:#66758c;text-align:center;line-height:1.2}
+.track li::before{content:"";position:absolute;top:5px;left:-50%;width:100%;height:2px;background:rgba(255,255,255,.09);z-index:0}
+.track li:first-child::before{display:none}
+.track li i{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:#0d1420;border:2px solid rgba(255,255,255,.16);transition:background .2s,border-color .2s,box-shadow .2s}
+.track li.done{color:#dfe8f5}
+.track li.done::before{background:linear-gradient(90deg,#f2b33a,#e04232)}
+.track li.done i{background:linear-gradient(135deg,#ffd766,#e59a1c);border-color:#e59a1c;box-shadow:0 0 0 3px rgba(229,154,28,.16)}
+.track li.target{color:#fff}
+.track li.target i{background:#e04232;border-color:#ffd766;box-shadow:0 0 0 4px rgba(224,66,50,.2),0 0 14px rgba(255,215,102,.6)}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.controls button{padding:9px 20px}
+@media(max-width:960px){
+  .armor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{align-items:flex-start}
+  .stage-art{height:214px}
+}
+@media(max-width:600px){
+  .shell{padding:18px 12px 28px}
+  .hero{gap:14px;margin-bottom:16px}
+  h1{font-size:33px}
+  .lede{font-size:13px}
+  .modes{padding:4px}
+  .modes button{padding:7px 11px;font-size:12px}
+  .armor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .armor-card{padding:10px 10px 13px;border-radius:18px}
+  .card-head em{font-size:9.5px;padding:5px 8px}
+  .card-tag{display:none}
+  .stage-art{height:142px;margin:0}
+  .stage-art armor-avatar{width:100%}
+  .name-row b{font-size:17px}
+  .move{font-size:10px;padding:3px 7px}
+  .card-title{font-size:10.5px}
+  .card-desc{display:none}
+  .action-row{margin-top:18px;gap:8px}
+  .action-bar{gap:5px}
+  .action-bar button{padding:5px 9px;font-size:11px}
+  .cta-row{margin-top:12px;gap:8px}
+  .cta-hint{width:100%;text-align:center}
+  dialog{padding:15px;border-radius:22px}
+  .dialog-head h2{font-size:18px}
+  .player{height:min(44vh,306px);border-radius:18px}
+  .player armor-avatar{width:min(100%,284px);height:min(100%,284px)}
+  .track li{font-size:9px;gap:4px}
+  .track li i{width:10px;height:10px}
+  .controls button{padding:8px 17px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .armor-card,.primary,.secondary,.modes button,.track li i,.action-bar button{transition:none}
+  .armor-card:hover,.primary:hover,.secondary:hover,.action-bar button:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="kicker"><i></i>伴学星芽　/　ARMOR GROWTH</span>
+      <h1>铁甲成长手册</h1>
+      <p class="lede">从核心胚甲到天穹完全体，六阶红金动力甲在每一次升级中展开新的武装与轮廓。</p>
+    </div>
+    <nav class="modes" aria-label="伴学状态">
+      <button type="button" data-mode="idle" aria-pressed="true">待机</button>
+      <button type="button" data-mode="thinking" aria-pressed="false">思考</button>
+      <button type="button" data-mode="working" aria-pressed="false">讲解</button>
+      <button type="button" data-mode="celebrate" aria-pressed="false">庆祝</button>
+    </nav>
+  </header>
+
+  <section class="armor-grid" aria-label="六阶战甲"></section>
+
+  <div class="action-row">
+    <span class="action-label">动作演示</span>
+    <div id="actions" class="action-bar" role="group" aria-label="动作演示"></div>
+  </div>
+
+  <div class="cta-row">
+    <button id="showGrowth" class="primary" type="button">预览升级动画</button>
+    <span class="cta-hint">点击任意战甲，触发下一套动作</span>
+  </div>
+  <p class="page-foot">六阶形态　·　五段升级演出　·　四种伴学状态</p>
+</main>
+
+<dialog aria-label="升级动画">
+  <div class="dialog-head">
+    <div><small id="counter"></small><h2 id="evolution-title"></h2></div>
+    <button id="dismiss" class="ghost" type="button">关闭</button>
+  </div>
+  <div id="player" class="player"></div>
+  <ol id="track" class="track" aria-label="成长阶段"></ol>
+  <div class="controls">
+    <button id="replay" class="secondary" type="button">重播</button>
+    <button id="advance" class="primary" type="button">下一阶段</button>
+  </div>
+</dialog>
+
+<script src="../dist/companion.js"></script>
+<script>
+const stages = window.armorGrowth.stages
+const actions = window.armorGrowth.actions || []
+const cards = document.querySelector('.armor-grid')
+const modes = document.querySelectorAll('.modes button')
+const modal = document.querySelector('dialog')
+const player = document.querySelector('#player')
+const track = document.querySelector('#track')
+const actionBar = document.querySelector('#actions')
+const hint = document.querySelector('.cta-hint')
+const hintIdle = '点击任意战甲，触发下一套动作'
+let resetTimer
+let actionTimer
+let actionCursor = 0
+let destination = 2
+
+actionBar.innerHTML = actions.map(action =>
+  '<button type="button" data-action="' + action.id + '" aria-pressed="false">' + action.label + '</button>'
+).join('')
+
+function clearAction() {
+  window.clearTimeout(actionTimer)
+  for (const el of document.querySelectorAll('armor-avatar')) {
+    if (!el.dataset.action) continue
+    delete el.dataset.action
+    el.sync()
+  }
+  for (const chip of actionBar.children) chip.setAttribute('aria-pressed', 'false')
+  hint.textContent = hintIdle
+}
+
+function playAction(id, target) {
+  const meta = actions.find(action => action.id === id)
+  if (!meta) return
+  window.clearTimeout(resetTimer)
+  window.clearTimeout(actionTimer)
+  for (const el of document.querySelectorAll('armor-avatar')) {
+    el.dataset.state = 'idle'
+    if (!target || el === target) el.dataset.action = id
+    else delete el.dataset.action
+    el.sync()
+  }
+  for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === 'idle'))
+  for (const chip of actionBar.children) chip.setAttribute('aria-pressed', String(chip.dataset.action === id))
+  hint.textContent = '当前动作：' + meta.label + ' · 再点战甲切换下一个'
+  actionTimer = window.setTimeout(() => {
+    for (const el of document.querySelectorAll('armor-avatar')) {
+      delete el.dataset.action
+      el.sync()
+    }
+    for (const chip of actionBar.children) chip.setAttribute('aria-pressed', 'false')
+    hint.textContent = hintIdle
+  }, meta.seconds * 1000)
+}
+
+function cycleAction(target) {
+  if (!actions.length) return
+  const meta = actions[actionCursor++ % actions.length]
+  playAction(meta.id, target)
+}
+
+cards.innerHTML = stages.map((stage, i) =>
+  '<button class="armor-card" type="button" data-stage="' + (i + 1) + '" style="--accent:' + stage.accent + '">' +
+    '<span class="card-head"><em>Lv. ' + (i + 1) + '</em><span class="card-tag">' + stage.en + '</span></span>' +
+    '<span class="stage-art"><armor-avatar stage="' + (i + 1) + '"></armor-avatar></span>' +
+    '<span class="card-body">' +
+      '<span class="name-row"><b>' + stage.name + '</b><span class="move">' + stage.move + '</span></span>' +
+      '<span class="card-title">' + stage.title + '</span>' +
+      '<span class="card-desc">' + stage.desc + '</span>' +
+    '</span>' +
+  '</button>'
+).join('')
+
+function setState(next) {
+  window.clearTimeout(resetTimer)
+  clearAction()
+  for (const el of document.querySelectorAll('armor-avatar')) {
+    el.dataset.state = next
+    el.sync()
+  }
+  for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === next))
+  if (next === 'celebrate') resetTimer = window.setTimeout(() => setState('idle'), 2100)
+}
+
+for (const button of modes) button.addEventListener('click', () => setState(button.dataset.mode))
+
+actionBar.addEventListener('click', event => {
+  const chip = event.target.closest('button[data-action]')
+  if (chip) playAction(chip.dataset.action)
+})
+
+cards.addEventListener('click', event => {
+  const card = event.target.closest('.armor-card')
+  if (!card) return
+  window.clearTimeout(resetTimer)
+  cycleAction(card.querySelector('armor-avatar'))
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) card.animate(
+    [{ transform: 'translateY(-5px) scale(1)' }, { transform: 'translateY(-8px) scale(1.015)' }, { transform: 'translateY(-5px) scale(1)' }],
+    { duration: 420, easing: 'ease-out' }
+  )
+})
+
+track.innerHTML = stages.map((stage, i) => '<li data-step="' + (i + 1) + '"><i></i><span>' + stage.name + '</span></li>').join('')
+
+function paintTrack(to) {
+  for (const item of track.children) {
+    const step = Number(item.dataset.step)
+    item.classList.toggle('done', step <= to)
+    item.classList.toggle('target', step === to)
+    if (step === to) item.setAttribute('aria-current', 'step')
+    else item.removeAttribute('aria-current')
+  }
+}
+
+function play(to) {
+  destination = to
+  const from = stages[to - 2]
+  const next = stages[to - 1]
+  document.querySelector('#counter').textContent = '成长 ' + (to - 1) + ' / 5'
+  document.querySelector('#evolution-title').textContent = from.name + ' → ' + next.name + ' · ' + next.title
+  document.querySelector('#advance').textContent = to === 6 ? '从头播放' : '下一阶段'
+  player.innerHTML = '<armor-avatar stage="' + to + '" evolve></armor-avatar>'
+  paintTrack(to)
+  if (!modal.open) modal.showModal()
+  const avatar = player.querySelector('armor-avatar')
+  if (avatar && avatar.sync) avatar.sync()
+}
+
+document.querySelector('#showGrowth').addEventListener('click', () => {
+  setState('idle')
+  play(2)
+})
+document.querySelector('#replay').addEventListener('click', () => play(destination))
+document.querySelector('#advance').addEventListener('click', () => play(destination === 6 ? 2 : destination + 1))
+document.querySelector('#dismiss').addEventListener('click', () => modal.close())
+modal.addEventListener('close', () => {
+  player.replaceChildren()
+  setState('idle')
+})
+window.armorGrowth.setState = setState
+window.armorGrowth.play = play
+window.armorGrowth.playAction = playAction
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ const pages = [
   ['companion/奶蛙成长.html', 'dist/奶蛙成长.html'],
   ['A星芽交互原型-V2/伴学星芽-演示样板.html', 'dist/伴学星芽.html'],
   ['A星芽交互原型-V2/星芽3D模型.html', 'dist/星芽3D模型.html'],
+  ['companion/铁甲成长.html', 'dist/铁甲成长.html'],
 ]
 const script = '<script src="../dist/companion.js"></script>'
 const license = await readFile('node_modules/open-bot-avatar/LICENSE', 'utf8') +
@@ -34,7 +35,7 @@ async function compile() {
 if (process.argv.includes('--serve')) {
   const port = Number(process.env.PORT || 5173)
   createServer(async (req, res) => {
-    const index = req.url === '/' ? 1 : req.url === '/3d' ? 2 : req.url === '/milk' ? 0 : -1
+    const index = req.url === '/' ? 1 : req.url === '/3d' ? 2 : req.url === '/milk' ? 0 : req.url === '/armor' ? 3 : -1
     if (index < 0) return res.writeHead(404).end()
     try {
       const { htmls } = await compile()
@@ -43,7 +44,7 @@ if (process.argv.includes('--serve')) {
       console.error(error)
       res.writeHead(500).end(String(error))
     }
-  }).listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port + '  3D 模型: http://127.0.0.1:' + port + '/3d'))
+  }).listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port + '  3D 模型: http://127.0.0.1:' + port + '/3d  铁甲: http://127.0.0.1:' + port + '/armor'))
 } else {
   const { js, htmls } = await compile()
   await mkdir('dist', { recursive: true })

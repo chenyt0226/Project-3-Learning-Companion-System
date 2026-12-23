@@ -1,4 +1,5 @@
 import { evolution, setCharacter, setGrowthStage, setState } from './avatar'
+import { ARMOR_ACTIONS, ARMOR_STAGES } from './armor'
 import css from './style.css'
 
 const style = document.createElement('style')
@@ -101,4 +102,4 @@ document.querySelector('dialog')?.addEventListener('close',event => {
 Object.assign(window,{ studyCompanion:{
   evolution, setState, setCharacter, setGrowthStage, poke, coach, explain, cancel,
   setTutor(provider: Tutor = localTutor) { cancel(); tutor = provider }
-} })
+}, armorGrowth: { stages: ARMOR_STAGES, actions: ARMOR_ACTIONS } })
